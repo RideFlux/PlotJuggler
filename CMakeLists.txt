@@ -166,6 +166,13 @@ include_directories(
   ${Qt5Svg_INCLUDE_DIRS}
   ${Qt5OpenGL_INCLUDE_DIRS})
 
+# Prefer headers from this checkout over an older PlotJuggler installation
+# (for example, /opt/ros/foxy/include/PlotJuggler). All in-tree plugins use
+# these headers, so the ordering must be established globally.
+include_directories(BEFORE
+  ${CMAKE_CURRENT_SOURCE_DIR}/plotjuggler_base/include
+  ${CMAKE_CURRENT_SOURCE_DIR}/plotjuggler_base/src)
+
 # ########################  3rd party dependencies  #########################
 include(FetchContent)
 include(cmake/CPM.cmake)
@@ -268,6 +275,7 @@ target_compile_definitions(
 
 target_include_directories(
   plotjuggler_base
+  BEFORE
   PUBLIC $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/plotjuggler_base/include>
          $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/plotjuggler_base/src>
          $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/3rdparty/qwt/src>
